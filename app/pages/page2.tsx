@@ -1,0 +1,12 @@
+import React from 'react'
+import Videoscroll from '../components/videoscroll'
+
+const Page2 = () => {
+  return (
+    <div className='min-h-screen w-full     '>
+        <Videoscroll/>
+    </div>
+  )
+}
+
+export default Page2
