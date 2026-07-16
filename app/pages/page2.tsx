@@ -4,7 +4,9 @@ import Videoscroll from '../mycomponents/videoscroll'
 const Page2 = () => {
   return (
     <div className='min-h-screen w-full     '>
-        <Videoscroll/>
+        <Videoscroll
+          
+  overlayText="Built for the way you move."/>
     </div>
   )
 }

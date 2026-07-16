@@ -17,9 +17,25 @@ type VideoscrollProps = {
   scrollHeight?: string;
   /** Optional className for the outer wrapper */
   className?: string;
+
+  /** Text (or any node) to overlay in the middle of the sequence, fading in then out */
+  overlayText?: React.ReactNode;
+  /** Optional className applied to the overlay text wrapper (for your own font/size/color) */
+  overlayTextClassName?: string;
+  /** Scroll progress (0-1) at which the text starts fading in */
+  textFadeInStart?: number;
+  /** Scroll progress (0-1) at which the text finishes fading in (fully opaque) */
+  textFadeInEnd?: number;
+  /** Scroll progress (0-1) at which the text starts fading out */
+  textFadeOutStart?: number;
+  /** Scroll progress (0-1) at which the text finishes fading out (fully transparent) */
+  textFadeOutEnd?: number;
 };
 
 const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
+
+// smoothstep for a slightly gentler ease than linear interpolation
+const smoothstep = (t: number) => t * t * (3 - 2 * t);
 
 function Videoscroll({
   frameCount = 912,
@@ -29,10 +45,18 @@ function Videoscroll({
   concurrency = 6,
   scrollHeight = '600vh',
   className,
+
+  overlayText,
+  overlayTextClassName,
+  textFadeInStart = 0.12,
+  textFadeInEnd = 0.45,
+  textFadeOutStart = 0.65,
+  textFadeOutEnd = 0.85,
 }: VideoscrollProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const textRef = useRef<HTMLDivElement>(null);
 
   const imagesRef = useRef<HTMLImageElement[]>([]);
   const loadedRef = useRef<boolean[]>([]);
@@ -175,6 +199,21 @@ function Videoscroll({
     ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
   }, []);
 
+  // ---------- Compute the overlay text's opacity for a given scroll progress ----------
+  const getTextOpacity = useCallback(
+    (progress: number) => {
+      if (progress <= textFadeInStart || progress >= textFadeOutEnd) return 0;
+      if (progress < textFadeInEnd) {
+        const t = (progress - textFadeInStart) / Math.max(textFadeInEnd - textFadeInStart, 1e-6);
+        return smoothstep(clamp(t, 0, 1));
+      }
+      if (progress <= textFadeOutStart) return 1;
+      const t = (progress - textFadeOutStart) / Math.max(textFadeOutEnd - textFadeOutStart, 1e-6);
+      return 1 - smoothstep(clamp(t, 0, 1));
+    },
+    [textFadeInStart, textFadeInEnd, textFadeOutStart, textFadeOutEnd]
+  );
+
   // ---------- Setup canvas + observe size changes once first frame is ready ----------
   useEffect(() => {
     if (!firstFrameReady) return;
@@ -227,19 +266,22 @@ function Videoscroll({
   }, [firstFrameReady]);
 
   // ---------- rAF render loop, only redraws when the target frame actually changes ----------
+  // Text opacity is written directly to the DOM node's style here (not React state)
+  // so it updates every frame without triggering re-renders.
   useEffect(() => {
     if (!firstFrameReady) return;
 
     const loop = () => {
-      const frameIndex = clamp(
-        Math.round(progressRef.current * (frameCount - 1)) + 1,
-        1,
-        frameCount
-      );
+      const progress = progressRef.current;
+      const frameIndex = clamp(Math.round(progress * (frameCount - 1)) + 1, 1, frameCount);
 
       if (frameIndex !== lastDrawnIndex.current) {
         drawFrame(frameIndex);
         lastDrawnIndex.current = frameIndex;
+      }
+
+      if (textRef.current) {
+        textRef.current.style.opacity = String(getTextOpacity(progress));
       }
 
       rafRef.current = requestAnimationFrame(loop);
@@ -249,7 +291,7 @@ function Videoscroll({
     return () => {
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
     };
-  }, [firstFrameReady, frameCount, drawFrame]);
+  }, [firstFrameReady, frameCount, drawFrame, getTextOpacity]);
 
   return (
     <div ref={containerRef} className={className} style={{ height: scrollHeight, position: 'relative' }}>
@@ -267,6 +309,31 @@ function Videoscroll({
           ref={canvasRef}
           style={{ display: 'block', width: '100%', height: '100%' }}
         />
+
+        {overlayText != null && (
+          <div
+            ref={textRef}
+            className={overlayTextClassName}
+            style={{
+              position: 'absolute',
+              inset: 0,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              textAlign: 'center',
+              padding: '0 1.5rem',
+              pointerEvents: 'none',
+              opacity: 0,
+              willChange: 'opacity',
+              color: '#fff',
+              fontSize: 'clamp(1.5rem, 4vw, 3rem)',
+              fontWeight: 600,
+              textShadow: '0 2px 12px rgba(0,0,0,0.4)',
+            }}
+          >
+            {overlayText}
+          </div>
+        )}
       </div>
     </div>
   );
