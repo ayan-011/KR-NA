@@ -1,62 +1,54 @@
-import React from "react";
+import React, { useRef, useState } from "react";
 
-interface Section {
- 
-  video: string;
-  line: string;
-  Backgroundvideo: string;
-}
+const Page5 = () => {
+  const cursorRef = useRef<HTMLDivElement>(null);
+  const [isInside, setIsInside] = useState(false);
 
-const sections: Section[] = [
-   
-  {
-     
-    video: "/video.mp4",
-    line: " ",
-    Backgroundvideo: "/video.mp4",
-  },
-];
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const cursor = cursorRef.current;
+    if (!cursor) return;
 
-const Page4: React.FC = () => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    cursor.style.transform = `translate(${x}px, ${y}px)`;
+  };
+
   return (
-    <div className="bg-black">
-       
+    <div
+      className="relative h-fit w-full cursor-none overflow-hidden bg-red- "
+      onMouseMove={handleMouseMove}
+      onMouseEnter={() => setIsInside(true)}
+      onMouseLeave={() => setIsInside(false)}
+    >
+      <img src="/krsnafooter1.png" alt="" className="w-full " />
 
-      <div className="flex w-full flex-col items-center justify-between  bg-red-  ">
-        {sections.map((section, index) => {
-          const isReversed = index % 1 !== 0;
-
-          return (
-            <React.Fragment key={index}>
-              <div
-                className={`flex flex-col justify-center bg-red-9   md:flex-row md:items-center md:gap-7   lg:items-center lg:gap-32 lg:px-28 ${
-                  isReversed ? "md:flex-row-reverse" : ""
-                }`}
-              >
-              
- 
-              </div>
-
-              <div
-                className="flex h-[30vh] w-full items-center justify-center object-cover text-4xl font-bold text-white opacity-30 md:h-[20vh] lg:h-[80vh] overflow-hidden"
-                 
-              >
-                 <video
-    src={section.Backgroundvideo}
-    autoPlay
-    muted
-    loop
-    playsInline
-    className="rounded w-full object-cover"
-  />
-                
-              </div>
-            </React.Fragment>
-          );
-        })}
+      <div className="name w-full  flex justify-center bg-red-900 ">
+         <div className="text-[20vw] text-white">KR$NA</div>
       </div>
+
+      {/* Custom mic cursor — only visible while inside this section */}
+      {isInside && (
+        <div
+          ref={cursorRef}
+          className="pointer-events-none absolute left-0 top-0 z-50 -translate-x-1/2 -translate-y-1/2"
+          style={{ willChange: "transform" }}
+        >
+          <img
+            src="/icons/mic.png"
+            alt=""
+            width={24}
+            height={24}
+            draggable={false}
+          />
+        </div>
+      )}
+
+
+      
     </div>
   );
 };
 
-export default Page4;
+export default Page5;

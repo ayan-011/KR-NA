@@ -89,6 +89,8 @@ export default function HorizontalScroll() {
     <section ref={sectionRef} id="features" className="relative h-screen overflow-hidden bg- bg-red-">
       <div className="pointer-events-none absolute inset-0 " />
 
+
+
       <img src="/dollarimg1.jpg" alt="" className="relative object-cover w-full  z-0 opacity-50 blur-sm" />
 
       <div className="absolute left-0 right-0 top-0 z-10 flex items-end justify-between px-5 pt-28 md:px-12">
@@ -96,6 +98,7 @@ export default function HorizontalScroll() {
           <p className="text-xs uppercase tracking-[0.3em] text-mint text-white">POPULAR</p>
         </div>
       </div>
+                    
 
       <div ref={trackRef} className="absolute left-0 top-0 flex h-full items-center gap-6 pl-5 pr-[20vw] pt-40 md:gap-10 md:pl-12  text-white">
         {panels.map((p) => {
@@ -104,6 +107,9 @@ export default function HorizontalScroll() {
               key={p.no}
               className="relative flex h-[62vh] w-[78vw] shrink-0 flex-col   overflow-hidden   md:h-[64vh] md:w-[32vw] bg-black/40 backdrop-blur-xl shadow-2xl"
             >
+
+
+              
 
               <img src={p.image} alt="" className="w-full object-cover hover:opacity-90 transition-all hover:transform-1 h-" />
 
@@ -116,9 +122,9 @@ export default function HorizontalScroll() {
                          <p className="text-zinc-200 text-[12px] ">{p.ytviews}</p>
 
                      </div>
-                     <div className="flex items-baseline gap-2 w-fit">
-  <h1 className="font-mono text-[25px] font-bold">{p.no}</h1>
-  <h1 className="text-[12px] text-zinc-200">{p.year}</h1>
+                     <div className="flex items-baseline  w-fit">
+  <h1 className="font-mono text-[25px] font-bold">{p.no} </h1>
+  <h1 className="text-[12px] text-zinc-200 flex items-baseline text-zinc-400"><p className="font-mono text-[25px] text-white font-extralight text-zinc-400">/</p>{p.year}</h1>
 </div>
                  </div>
                  <div className="bg-blue- flex gap-2 h-fit">

@@ -1,7 +1,13 @@
 @import "tailwindcss";
-@import "tw-animate-css"; 
+/* @import "tw-animate-css";  */
 
 @custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-krsna: var(--font-krsnaFont);
+  --font-font1: var(--font-font1);
+}
+ 
 
 @theme inline {
   --color-background: var(--background);
@@ -123,7 +129,6 @@
   body {
     @apply bg-background text-foreground;
   }
-  html {
-    @apply font-sans;
-  }
+   
 }
+

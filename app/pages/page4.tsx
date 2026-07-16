@@ -1,83 +1,90 @@
-import React from "react";
+import React from "react"; 
 
 interface Section {
-  
-  video: string;
+  title: string;
+  description: string[];
+  image: string;
   line: string;
-  Backgroundvideo: string;
-  BackgroundImage: string;
+  backgroundImage: string;
 }
 
 const sections: Section[] = [
   {
-     
-    video: "/video.mp4",
+    title: "LEGACY",
+    description: [
+      "When the titans of the game unite, the mission is clear; find the artist who will define the next decade of Indian Hip-Hop. Not a polished studio setup. Not a conventional talent hunt. The Legacy is a live, raw, community-powered proving ground, built for the culture, judged by the culture.",
+    ],
+    image: "/legacy/krsnaxraftar.jpg",
     line: " ",
-    Backgroundvideo: "/video.mp4",
-    BackgroundImage: "/page1.png",
+    backgroundImage: "/legacy/legacy.webp",
   },
 ];
 
 const Page4: React.FC = () => {
   return (
-    <div className="bg-black">
-      <div className="work mb-3 bg-black px-2 py-5 text-lg font-semibold text-zinc-500 underline md:px-5 lg:px-28">
-        Customs
+    <div className="bg-black ">
+      
+        <img src="/legacy/legacybg.webp" alt="" className="absolute   z-0  w-full opacity-40" />
+ <div className="left-0 bg-  mb-3 relative px-2 py-5 text-lg font-semibold text-zinc-500 underline md:px-5 lg:px-28  ">
+        Show
       </div>
+      <div className="flex w-full flex-col items-center justify-between gap-20 bg-black   ">
 
-      <div className="flex w-full flex-col items-center justify-between gap-20 bg-black py-12">
         {sections.map((section, index) => {
-          const isReversed = index % 2 !== 0;
-
+          const isReversed = index % 2 !== 0; // reverse layout for even sections
           return (
             <React.Fragment key={index}>
               <div
-                className={`flex flex-col justify-center gap-4 bg-red-9 p-2 md:flex-row md:items-center md:gap-7 md:p-4 lg:items-center lg:gap-32 lg:px-28 ${
+                className={`flex flex-col justify-center gap-4 bg-red-9 p-2 md:flex-row md:items-center md:gap-7 md:p-4 lg:items-center lg:gap-32 lg:px-28 z-999 ${
                   isReversed ? "md:flex-row-reverse" : ""
                 }`}
               >
-                {/* Text Section */}
-                <div className="flex-1 bg-green-9">
-                  <h2 className="mb-2 text-xl font-semibold text-white md:mb-4 md:text-2xl md:font-bold lg:mb-4 lg:text-3xl">
-                    hello
-                  </h2>
 
+                {/* Text Section */}
+                <div className="flex-1 bg-green- ">
+                   
+                   
+
+                  <h2 className="mb-2 text-xl font-semibold text-white md:mb-4 md:text-2xl md:font-bold lg:mb-4 lg:text-3xl font-font1">
+                    {section.title}
+                  </h2>
                   <div className="space-y-2 text-base tracking-tight text-gray-600 md:tracking-normal lg:text-lg">
-                     
+                    {section.description.map((line, i) => (
+                      <p key={i}>{line}</p>
+                    ))}
                   </div>
                 </div>
 
                 {/* Image Section */}
                 <div className="flex flex-1 justify-end">
                   <img
-                    src="/page1.png"
+                    src={section.image}
+                    alt={section.title}
                     className="pointer-events-none select-none rounded"
                   />
                 </div>
               </div>
 
               <div
-                className="flex h-[30vh] w-full items-center justify-center object-cover text-4xl font-bold text-white opacity-30 md:h-[20vh] lg:h-[60vh] overflow-hidden"
+                className="relative flex h-[30vh] w-full items-center justify-center text-4xl font-bold text-white md:h-[20vh] lg:h-[68vh]"
                 style={{
-                  // backgroundImage: `url(${section.BackgroundImage})`,
+                  backgroundImage: `url(${section.backgroundImage})`,
                   backgroundSize: "cover",
                   backgroundPosition: "center",
                   backgroundAttachment: "fixed",
                 }}
               >
-       
-                  <video
-    src={section.Backgroundvideo}
-    autoPlay
-    muted
-    loop
-    playsInline
-    className=" w-full object-cover "
-  />
+                {/* Overlay */}
+                <div className="absolute inset-0 bg-black/50 "></div>
+
+                {/* Content */}
+                <div className="relative z-10 flex gap-3 font-font1 text-5xl">BE A PART OF THE <h1 className="text-red-600">LEGACY</h1></div>
               </div>
             </React.Fragment>
           );
         })}
+
+       
       </div>
     </div>
   );
