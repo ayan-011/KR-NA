@@ -1,5 +1,5 @@
 import React from 'react'
-import Videoscroll from '../components/videoscroll'
+import Videoscroll from '../mycomponents/videoscroll'
 
 const Page2 = () => {
   return (

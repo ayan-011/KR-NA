@@ -4,8 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Play, Pause, Volume2, VolumeX } from "lucide-react";
-import Page1 from "./page1";
-import Page2 from "./page2";
+import Page1 from "./page1";    
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);

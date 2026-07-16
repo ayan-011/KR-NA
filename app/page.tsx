@@ -1,13 +1,15 @@
- 
+ 'use client'
 import Hero from "./pages/Hero";
-import Page1 from "./pages/page1";
+import HorizontalScroll from "./pages/HorizontalScroll"; 
 import Page2 from "./pages/page2";
+import Page4 from "./pages/page4";
+import Page5 from "./pages/page5";
 
  
 
 export default function Home() {
   return (
-    <main className=" ">
+    <main className=" bg-black">
       <Hero />
 
       {/*
@@ -18,7 +20,9 @@ export default function Home() {
       */}
        
          <Page2/>
-         {/* <Page2/> */}
+         <HorizontalScroll/>
+         <Page4/>
+         <Page5/>
       
     </main>
   );

@@ -1,0 +1,62 @@
+import React from "react";
+
+interface Section {
+ 
+  video: string;
+  line: string;
+  Backgroundvideo: string;
+}
+
+const sections: Section[] = [
+   
+  {
+     
+    video: "/video.mp4",
+    line: " ",
+    Backgroundvideo: "/video.mp4",
+  },
+];
+
+const Page4: React.FC = () => {
+  return (
+    <div className="bg-black">
+       
+
+      <div className="flex w-full flex-col items-center justify-between  bg-red-  ">
+        {sections.map((section, index) => {
+          const isReversed = index % 1 !== 0;
+
+          return (
+            <React.Fragment key={index}>
+              <div
+                className={`flex flex-col justify-center bg-red-9   md:flex-row md:items-center md:gap-7   lg:items-center lg:gap-32 lg:px-28 ${
+                  isReversed ? "md:flex-row-reverse" : ""
+                }`}
+              >
+              
+ 
+              </div>
+
+              <div
+                className="flex h-[30vh] w-full items-center justify-center object-cover text-4xl font-bold text-white opacity-30 md:h-[20vh] lg:h-[80vh] overflow-hidden"
+                 
+              >
+                 <video
+    src={section.Backgroundvideo}
+    autoPlay
+    muted
+    loop
+    playsInline
+    className="rounded w-full object-cover"
+  />
+                
+              </div>
+            </React.Fragment>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+export default Page4;
