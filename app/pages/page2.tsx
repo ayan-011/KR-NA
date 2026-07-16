@@ -5,8 +5,9 @@ const Page2 = () => {
   return (
     <div className='min-h-screen w-full     '>
         <Videoscroll
+        className='font-krsna  '
           
-  overlayText="Built for the way you move."/>
+  overlayText="MIXTAP"/>
     </div>
   )
 }

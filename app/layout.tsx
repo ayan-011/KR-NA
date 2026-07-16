@@ -37,10 +37,10 @@ export default function RootLayout({
 
         <SmoothScrollProvider>
       <body className="min-h-full flex flex-col ">
-        {/* <AppLoader > */}
+        <AppLoader>
 
         {children}
-        {/* </AppLoader> */}
+        </AppLoader>
         </body>
         </SmoothScrollProvider>
         

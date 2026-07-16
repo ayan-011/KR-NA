@@ -7,46 +7,46 @@ gsap.registerPlugin(ScrollTrigger);
 const panels = [
   {
     no: "01",
-    year: "2025",
-    ytviews: "1M view on youtube",
+    year: "2023",
+    ytviews: "90M views on youtube",
     image: "/thumbnails/iguess.png",
-    name: "NAME",
+    name: "I GUESS",
     spotifyicon: "/icons/spotify.png",
     yotubeicon: "/icons/youtube.png",
   },
   {
     no: "02",
-    year: "2025",
-    ytviews: "1M view on youtube",
-    image: "/thumbnails/iguess.png",
-    name: "NAME",
+    year: "2024",
+    ytviews: "47M views on youtube",
+    image: "/thumbnails/jootajapani.png",
+    name: "JOOTA JAPANI",
     spotifyicon: "/icons/spotify.png",
     yotubeicon: "/icons/youtube.png",
   },
   {
     no: "03",
-    year: "2025",
-    ytviews: "1M view on youtube",
-    image: "/thumbnails/iguess.png",
-    name: "NAME",
+    year: "2026",
+    ytviews: "45M views on youtube",
+    image: "/thumbnails/boomshaka.png",
+    name: "BOOK SHAKA",
     spotifyicon: "/icons/spotify.png",
     yotubeicon: "/icons/youtube.png",
   },
   {
     no: "04",
-    year: "2025",
-    ytviews: "1M view on youtube",
-    image: "/thumbnails/iguess.png",
-    name: "NAME",
+    year: "2024",
+    ytviews: "35M views on youtube",
+    image: "/thumbnails/holaamigo.png",
+    name: "HOLA AMIGO",
     spotifyicon: "/icons/spotify.png",
     yotubeicon: "/icons/youtube.png",
   },
   {
     no: "05",
     year: "2025",
-    ytviews: "1M view on youtube",
-    image: "/thumbnails/iguess.png",
-    name: "NAME",
+    ytviews: "21M views on youtube",
+    image: "/thumbnails/knock.png",
+    name: "KNOCK KNOCK",
     spotifyicon: "/icons/spotify.png",
     yotubeicon:" /icons/youtube.png"
   },
@@ -143,11 +143,11 @@ export default function HorizontalScroll() {
           );
         })}
 
-        <div className="flex h-[60vh] w-[60vw] shrink-0 items-center justify-center rounded-3xl border border-dashed border-mint/40 text-center md:w-[30vw]">
+        <div className="flex h-[60vh] w-[60vw] shrink-0 items-center justify-center rounded-3xl border border-dashed border-mint/40 text-center md:w-[30vw] backdrop-blur-xl">
           <div>
             <p className="font-display text-3xl md:text-5xl">Ready?</p>
             <a href="#pricing" className="mt-4 inline-block rounded-full bg-mint px-6 py-2 text-sm font-semibold uppercase tracking-wider text-primary-foreground">
-              Pre-order METAMOR
+              
             </a>
           </div>
         </div>

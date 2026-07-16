@@ -325,7 +325,7 @@ function Videoscroll({
               pointerEvents: 'none',
               opacity: 0,
               willChange: 'opacity',
-              color: '#fff',
+              color: '#061205cc',
               fontSize: 'clamp(1.5rem, 4vw, 3rem)',
               fontWeight: 600,
               textShadow: '0 2px 12px rgba(0,0,0,0.4)',
