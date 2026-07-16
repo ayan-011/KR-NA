@@ -39,7 +39,7 @@ const Page4: React.FC = () => {
                 {/* Text Section */}
                 <div className="flex-1 bg-green-9">
                   <h2 className="mb-2 text-xl font-semibold text-white md:mb-4 md:text-2xl md:font-bold lg:mb-4 lg:text-3xl">
-                    <h1>helo</h1>
+                    hello
                   </h2>
 
                   <div className="space-y-2 text-base tracking-tight text-gray-600 md:tracking-normal lg:text-lg">
