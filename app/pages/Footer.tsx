@@ -3,7 +3,7 @@ import React from "react";
 const Glitchyvideo = () => {
   return (
     <>
-    <div className=" w-full h-[70vh] flex justify-center items-center select-none">
+    <div className=" w-full h-[70vh] flex justify-center items-center select-none  ">
 
         <h1 className="font-font1 text-9xl absolute z-10 text-white tracking-tight  backdrop-blur-lg p-9 w-full text-center ">SHUT UP</h1>
 
@@ -23,6 +23,7 @@ const Glitchyvideo = () => {
     >
        
 
+       
       <img src="/krsnafooter1.png" alt="" className="w-full opacity-40 z-99 select-none pointer-events-none" />
 
       <div className="name w-full  flex justify-center overflow-hidden select-none pointer-events-none">
@@ -31,21 +32,7 @@ const Glitchyvideo = () => {
       </div>
 
 
-      {/* Custom mic cursor — only visible while inside this section */}
        
-        <div
-           
-          className="pointer-events-none absolute left-0 top-0 z-50 -translate-x-1/2 -translate-y-1/2 "
-          
-        >
-          <img
-            src="/icons/mic.png"
-            alt=""
-            width={24}
-            height={24}
-            draggable={false}
-          />
-        </div>
      
 
 

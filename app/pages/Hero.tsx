@@ -115,7 +115,7 @@ const Hero = () => {
   const toggleMute = () => setIsMuted((m) => !m);
 
   return (
-    <div className="main relative">
+    <div className="main relative overflow-hidden">
       {/* Hero — video + controls ONLY, normal flow (relative), GSAP handles the pin/spacer */}
       <section
         ref={sectionRef}

@@ -3,11 +3,11 @@ import Videoscroll from '../mycomponents/videoscroll'
 
 const Page2 = () => {
   return (
-    <div className='min-h-screen w-full     '>
+    <div className='min-h-screen w-full '>
         <Videoscroll
         className='font-krsna  '
           
-  overlayText="MIXTAP"/>
+  overlayText="MIXTAPE"/>
     </div>
   )
 }

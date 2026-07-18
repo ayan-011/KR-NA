@@ -104,6 +104,7 @@ export default function AppLoader({ children }: { children: ReactNode }) {
               alignItems: 'center',
               justifyContent: 'center',
               color: '#fff',
+              overflow: 'hidden',
             }}
           >
             <div className='overflow-hidden' style={{ fontSize: '1.2rem', marginBottom: 16 }}>  

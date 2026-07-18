@@ -28,7 +28,7 @@ const panels = [
     year: "2026",
     ytviews: "45M views on youtube",
     image: "/thumbnails/boomshaka.png",
-    name: "BOOK SHAKA",
+    name: "BOOM SHAKA",
     spotifyicon: "/icons/spotify.png",
     yotubeicon: "/icons/youtube.png",
   },
@@ -86,7 +86,7 @@ export default function HorizontalScroll() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="features" className="relative h-screen overflow-hidden bg- bg-red-">
+    <section ref={sectionRef} id="features" className="relative h-screen  overflow-hidden bg- bg-red-">
       <div className="pointer-events-none absolute inset-0 " />
 
 
@@ -114,29 +114,43 @@ export default function HorizontalScroll() {
               <img src={p.image} alt="" className="w-full object-cover hover:opacity-90 transition-all hover:transform-1 h-" />
 
               {/* content */}
-              <div className="flex flex-row  p-5">
-                 
-                 <div className="bg-red-  flex flex-col w-full gap-12 ">
-                     <div className="leading-">
-                         <h1 className="font-bold font-mono text-[25px]">{p.name}</h1>
-                         <p className="text-zinc-200 text-[12px] ">{p.ytviews}</p>
+             <div className="flex h-full flex-col justify-between p-3 ">
+  {/* Top */}
+  <div className="flex justify-between items-start">
+    <div>
+      <h1 className="font-bold font-mono text-[1.5vw]">
+        {p.name}
+      </h1>
+      <p className="text-zinc-200 text-[0.8vw]">
+        {p.ytviews}
+      </p>
+    </div>
 
-                     </div>
-                     <div className="flex items-baseline  w-fit">
-  <h1 className="font-mono text-[25px] font-bold">{p.no} </h1>
-  <h1 className="text-[12px] text-zinc-200 flex items-baseline text-zinc-400"><p className="font-mono text-[25px] text-white font-extralight text-zinc-400">/</p>{p.year}</h1>
+    <div className="flex gap-2">
+      <a href="">
+        <img src={p.spotifyicon} alt="Spotify" className="w-[2vw]" />
+      </a>
+      <a href="">
+        <img src={p.yotubeicon} alt="YouTube" className="w-[2vw]" />
+      </a>
+    </div>
+  </div>
+
+  {/* Bottom */}
+ <div className="flex items-end gap-1">
+  <h1 className="font-bold text-[2vw] leading-none">
+    {p.no}
+  </h1>
+
+  <span className="text-zinc-400 text-[2vw] leading-none font-extralight">
+    /
+  </span>
+
+  <span className="text-zinc-400 text-[0.8vw] leading-none">
+    {p.year}
+  </span>
 </div>
-                 </div>
-                 <div className="bg-blue- flex gap-2 h-fit">
-                  <a href="">
-                    <img src={p.spotifyicon} alt="" className="w-8" />
-                  </a>
-                  <a href="">
-                    <img src={p.yotubeicon} alt=""  className="w-8"/>
-                  </a>
-                 </div>
-
-              </div>
+</div>
 
 
             </article>
