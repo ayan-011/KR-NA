@@ -28,7 +28,7 @@ export default function Page5() {
     <div className="min-h-screen w-full bg-black flex items-center justify-center px-6 py-16 overflow-hidden relative">
 
         {/* Thorny image */}
-         <img src="/steel.webp" alt="" className='w-[100vw] bottom-0  opacity- absolute z-0 ml-32' /> 
+         <img src="/steel.webp" alt="" className='w-[100vw] bottom-0  opacity- absolute z-0 ml-72' /> 
 
       <div className="w-full max-w-6xl  z-10 ">
         <div className="heading text-white/70  py-9 font-krsna ">
