@@ -14,13 +14,18 @@ export const metadata: Metadata = {
 
 const inter = Inter({subsets: ["latin"]});
 
-const krsnaFont = localFont({
-  src: "../public/fonts/krsna/ArchivoBlack-Regular.ttf",
-  variable: "--font-krsna",
+ 
+const akira = localFont({
+  src: "../public/fonts/akira/Akira Expanded Demo.otf",
+  variable: "--font-akira",
 });
-const font1 = localFont({
-  src: "../public/fonts/font1/Anton-Regular.ttf",
-  variable: "--font-font1",
+const poppins = localFont({
+  src: "../public/fonts/poppins/Poppins-ExtraBoldItalic.ttf",
+  variable: "--font-poppins",
+});
+const cabinet = localFont({
+  src: "../public/fonts/cabinet/CabinetGrotesk-Light.otf",
+  variable: "--font-cabinet",
 });
 
 
@@ -32,11 +37,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${krsnaFont.variable} ${font1.variable} h-full antialiased  `}  >
+      className={`  ${akira.variable} ${poppins.variable} ${cabinet.variable} h-full antialiased  `}  >
 
 
         <SmoothScrollProvider>
-      <body className="min-h-full flex flex-col ">
+      <body className="min-h-full flex flex-col overflow-hidden">
         <AppLoader>
 
         {children}

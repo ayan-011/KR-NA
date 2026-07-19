@@ -4,8 +4,10 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --font-krsna: var(--font-krsnaFont);
-  --font-font1: var(--font-font1);
+   
+  --font-akira: var(--font-akira);
+  --font-poppins: var(--font-poppins);
+  --font-cabinet: var(--font-cabinet);
 }
  
 

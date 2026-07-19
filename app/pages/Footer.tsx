@@ -5,7 +5,7 @@ const Glitchyvideo = () => {
     <>
     <div className=" w-full h-[70vh] flex justify-center items-center select-none  ">
 
-        <h1 className="font-font1 text-9xl absolute z-10 text-white tracking-tight  backdrop-blur-lg p-9 w-full text-center ">SHUT UP</h1>
+        <h1 className="font-akira text-9xl absolute z-10 tracking-tight    w-full text-center text-red-700  ">SHUT UP</h1>
 
       <video
         autoPlay
@@ -13,7 +13,7 @@ const Glitchyvideo = () => {
         loop
         playsInline
         src="/glitchy.mp4"
-        className="w-full object-cover h-[70vh] opacity-50 z-0"
+        className="w-full object-cover h-[70vh] opacity- z-0 "
       ></video>
     </div>
 
@@ -27,7 +27,7 @@ const Glitchyvideo = () => {
       <img src="/krsnafooter1.png" alt="" className="w-full opacity-40 z-99 select-none pointer-events-none" />
 
       <div className="name w-full  flex justify-center overflow-hidden select-none pointer-events-none">
-         <h1 className="text-[20vw] absolute  z-10 font-krsna tracking-[-40px] text-[#0d0d0d] -mt-12">KRSNA</h1>
+         <h1 className="text-[20vw] font-akira absolute  z-10 font-krsna tracking-[-40px] text-[#0d0d0d] -mt-12">KR$NA</h1>
       <img src="/goatfooter.jpg" alt="" className="  w-[40vw] ml-[-160vh] -mt-36 opacity-9  z-0" />
       </div>
 

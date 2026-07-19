@@ -5,7 +5,7 @@ const Page2 = () => {
   return (
     <div className='min-h-screen w-full '>
         <Videoscroll
-        className='font-krsna  '
+        className='font-akira  '
           
   overlayText="MIXTAPE"/>
     </div>

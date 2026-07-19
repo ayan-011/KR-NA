@@ -4,12 +4,13 @@ import Hero from "./pages/Hero";
 import HorizontalScroll from "./pages/HorizontalScroll"; 
 import Page2 from "./pages/page2";
 import Page4 from "./pages/page4"; 
+import Page5 from "./pages/page5";
 
  
 
 export default function Home() {
   return (
-    <main className=" bg-black select-none pointer-events ">
+    <main className=" bg-black select-none">
       <Hero />
 
       {/*
@@ -22,8 +23,8 @@ export default function Home() {
          <Page2/>
          <HorizontalScroll/>
          <Page4/>
+         <Page5/>
          <Glitchyvideo/>
-         {/* <Page5/> */}
       
     </main>
   );

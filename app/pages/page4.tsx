@@ -22,11 +22,11 @@ const sections: Section[] = [
 
 const Page4: React.FC = () => {
   return (
-    <div className="bg-black ">
+    <div className="bg-black  ">
       
         <img src="/legacy/legacybg.webp" alt="" className="absolute   z-0  w-full opacity-40" />
- <div className="left-0 bg-  mb-3 relative px-2 py-5 text-lg font-semibold text-zinc-500 underline md:px-5 lg:px-28  ">
-        Show
+ <div className="left-0 font-   mb-3 relative px-2 py-5 text-lg font-semibold text-zinc-500 underline md:px-5 lg:px-28  ">
+        SHOW
       </div>
       <div className="flex w-full flex-col items-center justify-between gap-20 bg-black   ">
 
@@ -41,14 +41,14 @@ const Page4: React.FC = () => {
               >
 
                 {/* Text Section */}
-                <div className="flex-1 bg-green- ">
+                <div className="flex-1 bg-green- -mt-6">
                    
                    
 
-                  <h2 className="mb-2 text-xl font-semibold text-white md:mb-4 md:text-2xl md:font-bold lg:mb-4 lg:text-3xl font-font1">
+                  <h2 className="mb-2 text-4xl font-semibold  text-white md:mb-4 md:text-2xl md:font-bold lg:mb-4 lg:text-8xl  font-akira ">
                     {section.title}
                   </h2>
-                  <div className="space-y-2 text-base tracking-tight text-gray-600 md:tracking-normal lg:text-lg">
+                  <div className="space-y-2  text-base tracking-tight text-gray-600 md:tracking-normal lg:text-lg font-cabinet font-extralight">
                     {section.description.map((line, i) => (
                       <p key={i}>{line}</p>
                     ))}
@@ -78,7 +78,7 @@ const Page4: React.FC = () => {
                 <div className="absolute inset-0 bg-black/50 "></div>
 
                 {/* Content */}
-                <div className="relative z-10 flex gap-3 font-font1 text-5xl">BE A PART OF THE <h1 className="text-red-600">LEGACY</h1></div>
+                <div className="relative z-10 flex gap-3   text-5xl font-akira tracking-tighter">BE A PART OF THE <h1 className="text-red-600 ml-6">LEGACY</h1></div>
               </div>
             </React.Fragment>
           );
