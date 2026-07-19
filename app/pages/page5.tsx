@@ -30,14 +30,14 @@ export default function Page5() {
         {/* Thorny image */}
          <img src="/steel.webp" alt="" className='w-[100vw] bottom-0  opacity- absolute z-0 ml-32' /> 
 
-      <div className="w-full max-w-4xl  z-10 ">
+      <div className="w-full max-w-6xl  z-10 ">
         <div className="heading text-white/70  py-9 font-krsna ">
             <h1>SONGS</h1>
         </div>
         {events.map((event, i) => (
           <div
             key={i}
-            className="group grid grid-cols-[110px_1fr] sm:grid-cols-[130px_1fr] items-baseline gap-x-6 py-4 px-3 -mx-3 border-t border-white/10 last:border-b transition-all duration-300 ease-out hover:bg-white/5 hover:px-5 hover:border-white/30 "
+            className="group grid grid-cols-[110px_1fr] sm:grid-cols-[130px_1fr] items-baseline gap-x-32 py-4 px-3 -mx-3 border-t border-white/10 last:border-b transition-all duration-300 ease-out hover:bg-white/5 hover:px-5 hover:border-white/30 "
           >
             <span className="text-white/40 text-xs sm:text-sm tracking-widest font-mono transition-colors duration-300 group-hover:text-white/70">
               {event.date}
