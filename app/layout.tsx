@@ -41,7 +41,7 @@ export default function RootLayout({
 
 
         <SmoothScrollProvider>
-      <body className="min-h-full flex flex-col overflow-hidden">
+      <body className="min-h-full flex flex-col  ">
         <AppLoader>
 
         {children}

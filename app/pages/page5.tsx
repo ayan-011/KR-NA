@@ -31,7 +31,7 @@ export default function Page5() {
          <img src="/steel.webp" alt="" className='w-[100vw] bottom-0  opacity- absolute z-0 ml-72' /> 
 
       <div className="w-full max-w-6xl  z-10 ">
-        <div className="heading text-white/70  py-9 font-krsna ">
+        <div className="heading text-white/70 py-9 font-krsna ">
             <h1>SONGS</h1>
         </div>
         {events.map((event, i) => (

@@ -5,7 +5,7 @@ const Glitchyvideo = () => {
     <>
     <div className=" w-full h-[70vh] flex justify-center items-center select-none  ">
 
-        <h1 className="font-akira text-9xl absolute z-10 tracking-tight    w-full text-center text-red-700  ">SHUT UP</h1>
+        <h1 className="font-akira text-[9vw]  absolute z-10 tracking-tight    w-full text-center text-red-700  ">SHUT UP</h1>
 
       <video
         autoPlay
