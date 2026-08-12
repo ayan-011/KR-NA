@@ -6,6 +6,9 @@ import {Inter} from "next/font/google"
 import localFont from "next/font/local"
 import AppLoader from "./Apploader";
 
+import SmoothScroll from "./components/SmoothScroll";
+ 
+
  
 export const metadata: Metadata = {
   title: "KR$NA",
@@ -44,7 +47,11 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col  ">
         <AppLoader>
 
+          <SmoothScroll>
+
         {children}
+          </SmoothScroll>
+
         </AppLoader>
         </body>
         </SmoothScrollProvider>
