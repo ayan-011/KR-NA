@@ -4,9 +4,7 @@ import { SmoothScrollProvider } from "./mycomponents/SmoothScrollProvider";
 
 import {Inter} from "next/font/google"
 import localFont from "next/font/local"
-import AppLoader from "./Apploader";
-
-import SmoothScroll from "./components/SmoothScroll";
+import AppLoader from "./Apploader"; 
  
 
  
@@ -47,10 +45,10 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col  ">
         <AppLoader>
 
-          <SmoothScroll>
+           
 
         {children}
-          </SmoothScroll>
+          
 
         </AppLoader>
         </body>

@@ -1,16 +1,9 @@
 "use client";
-import React, { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import React, { useRef } from "react"; 
 
 const Glitchyvideo = () => {
   const containerRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end end"],
-  });
-
-  // KR$NA text moves faster than actual scroll (parallax pop)
-  const krsnaY = useTransform(scrollYProgress, [0, 1], [0, -180]);
+ 
 
 
   return (
@@ -35,31 +28,18 @@ const Glitchyvideo = () => {
         />
       </div>
 
-      <motion.div
-        style={{ y: krsnaY }}
-        className="relative h-full  w-full overflow-hidden bg-red-700 rounded-t-[60px]  ">
-        {/* <div className="name w-full  flex justify-center overflow-hidden select-none  ">
-          <h1 
-            className="text-[20vw] font-akira absolute z-10 font-krsna tracking-[-40px] text-[#0d0d0d] mt-32  "
-          >
-            KR$NA
-          </h1>
-          <div className="footer bg-white w-full ">
-            <div className="links text-black font-akira font-bold ">
-              <h1>INSTAGRAM</h1>
-              <h1>TWITTER</h1>
-              <h1>FACEBOOK</h1>
-              <h1>TOYTUBE</h1>
-            </div>
-          </div>
-        </div> */}
+      <div
+        
+        className="relative h-[120vh]  w-full overflow-hidden bg-red-700 rounded-t-[60px]  mt-[-50px]   items-center flex flex-col ">
+         
 
         <img src="/texture/redpaper.jpg" alt="" className="object-cover w-full z-0 absolute opacity-80" />
 
-        <div className="w-full  flex flex-col ">
-          <div className="krsna flex justify-center mt-12">
+        <div className="w-full  flex flex-col mt-26 ">
+          <div className="krsna flex justify-center  ">
             <h1
-              className="text-[20vw] font-akira z-10 font-krsna tracking-[-40px] text-[#0d0d0d] mt-32  "
+              className="text-[20vw] font-akira z-10 font-krsna tracking-[-40px] w-full flex justify-center  text-center    
+               "
             >
               KR$NA
             </h1>
@@ -70,17 +50,23 @@ const Glitchyvideo = () => {
 
             <div className="w-[80vw]  flex justify-between items-center ">
 
-              <div className="links  w-fit text-white/90 text-4xl font-akira font-bold  leading-14  cursor-pointer">
-                <h1 className="transition-colors duration-300 hover:text-black">
+              <div className="links  w-fit text-white/60 text-4xl font-akira font-bold  leading-14  cursor-pointer">
+                <h1 className="transition-colors duration-300 
+                hover:text-transparent bg-gradient-to-b from-black to-zinc-500  bg-clip-text
+                
+               ">
                   INSTAGRAM
                 </h1>
-                <h1 className="transition-colors duration-300 hover:text-black">
+                <h1 className="transition-colors duration-300 
+                hover:text-transparent bg-gradient-to-b from-black to-zinc-500  bg-clip-text">
                   YOUTUBE
                 </h1>
-                <h1 className="transition-colors duration-300 hover:text-black">
+                <h1 className="transition-colors duration-300 
+                hover:text-transparent bg-gradient-to-b from-black to-zinc-500  bg-clip-text">
                   FACEBOOK
                 </h1>
-                <h1 className="transition-colors duration-300 hover:text-black">
+                <h1 className="transition-colors duration-300 
+                hover:text-transparent bg-gradient-to-b from-black to-zinc-500  bg-clip-text">
                   TWITTER
                 </h1>
                 
@@ -90,8 +76,9 @@ const Glitchyvideo = () => {
             </div>
           </div>
 
-        </div>
-      </motion.div>
+        </div> 
+      </div>
+
 
     </div>
   );

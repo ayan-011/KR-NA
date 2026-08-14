@@ -107,7 +107,7 @@ export default function AppLoader({ children }: { children: ReactNode }) {
               overflow: 'hidden',
             }}
           >
-            <div className='overflow-hidden' style={{ fontSize: '1.2rem', marginBottom: 16 }}>  
+            <div className='overflow-hidden font-akira ' style={{ fontSize: '4em', marginBottom: 16 }}>  
               $ {Math.round(progress * 100)} 
             </div>
             <div
