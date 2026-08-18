@@ -1,24 +1,30 @@
 "use client";
-import React, { useRef } from "react"; 
-
-const Glitchyvideo = () => {
-  const containerRef = useRef<HTMLDivElement>(null);
+import React, { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
  
 
+const Footer = () => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const krsnaRef = useRef<HTMLDivElement>(null);
+
+  // KR$NA rushes up over the SHUT UP section as it enters the viewport
+  const { scrollYProgress: krsnaProgress } = useScroll({
+    target: krsnaRef,
+    offset: ["start end", "start start"], // animates from "just entering" to "fully in place"
+  });
+
+  // Starts 300px below its normal position, rushes to 0 — fast, covers SHUT UP as it moves
+  const krsnaY = useTransform(krsnaProgress, [0, 1], [400, 0]);
 
   return (
-    <div ref={containerRef} className="h-fit bg-[#e81800] "> 
-
-      <div className="w-full bg-white  flex justify-center items-center select-none overflow-hidden">
-        <h1
-
-          className="font-akira text-[9vw] absolute z-10 tracking-tight w-full text-center text-red-700"
-        >
+    <div ref={containerRef} className="h-fit relative">
+      {/* SHUT UP — plain, normal div, no motion, scrolls naturally */}
+      <div className="w-full bg-white flex justify-center items-center select-none overflow-hidden relative z-0">
+        <h1 className="font-akira text-[9vw] absolute z-10 tracking-tight w-full text-center text-red-700">
           SHUT UP
         </h1>
 
         <video
-          // style={{ scale: videoScale }}
           autoPlay
           muted
           loop
@@ -28,60 +34,53 @@ const Glitchyvideo = () => {
         />
       </div>
 
-      <div
-        
-        className="relative h-[120vh]  w-full overflow-hidden bg-red-700 rounded-t-[60px]  mt-[-50px]   items-center flex flex-col ">
-         
+      {/* KR$NA — rushes up on top of SHUT UP */}
+      <motion.div
+        ref={krsnaRef}
+        style={{ y: krsnaY }}
+        className="relative z-20 h-[110vh] w-full overflow-hidden bg-red-700 rounded-t-[60px] items-center flex flex-col -mt-32"
+      >
+        <img
+          src="/texture/redpaper.jpg"
+          alt=""
+          className="object-cover w-full z-0 absolute opacity-80"
+        />
 
-        <img src="/texture/redpaper.jpg" alt="" className="object-cover w-full z-0 absolute opacity-80" />
-
-        <div className="w-full  flex flex-col mt-26 ">
-          <div className="krsna flex justify-center  ">
-            <h1
-              className="text-[20vw] font-akira z-10 font-krsna tracking-[-40px] w-full flex justify-center  text-center    
-               "
-            >
+        <div className="w-full flex flex-col mt-12">
+          <div className="krsna flex justify-center">
+            <h1 className="text-[20vw] font-akira z-10 font-krsna tracking-[-40px] w-full flex justify-center text-center">
               KR$NA
             </h1>
           </div>
- 
 
-          <div className="footer   w-full flex justify-center flex-row z-10  ">
-
-            <div className="w-[80vw]  flex justify-between items-center ">
-
-              <div className="links  w-fit text-white/60 text-4xl font-akira font-bold  leading-14  cursor-pointer">
-                <h1 className="transition-colors duration-300 
-                hover:text-transparent bg-gradient-to-b from-black to-zinc-500  bg-clip-text
-                
-               ">
+          <div className="footer w-full flex justify-center flex-row z-10">
+            <div className="w-[80vw] flex justify-between items-center">
+              <div className="links w-fit text-white/60 text-4xl font-akira font-bold leading-14 cursor-pointer">
+                <h1 className="transition-colors duration-300 hover:text-transparent bg-gradient-to-b from-black to-zinc-500 bg-clip-text">
                   INSTAGRAM
                 </h1>
-                <h1 className="transition-colors duration-300 
-                hover:text-transparent bg-gradient-to-b from-black to-zinc-500  bg-clip-text">
+                <h1 className="transition-colors duration-300 hover:text-transparent bg-gradient-to-b from-black to-zinc-500 bg-clip-text">
                   YOUTUBE
                 </h1>
-                <h1 className="transition-colors duration-300 
-                hover:text-transparent bg-gradient-to-b from-black to-zinc-500  bg-clip-text">
+                <h1 className="transition-colors duration-300 hover:text-transparent bg-gradient-to-b from-black to-zinc-500 bg-clip-text">
                   FACEBOOK
                 </h1>
-                <h1 className="transition-colors duration-300 
-                hover:text-transparent bg-gradient-to-b from-black to-zinc-500  bg-clip-text">
+                <h1 className="transition-colors duration-300 hover:text-transparent bg-gradient-to-b from-black to-zinc-500 bg-clip-text">
                   TWITTER
                 </h1>
-                
               </div>
 
-              <img src="/gifs/monkey.gif" alt="" className="monkey w-60 rounded opacity-80 " />
+              <img
+                src="/gifs/monkey.gif"
+                alt=""
+                className="monkey w-60 rounded opacity-80 "
+              />
             </div>
           </div>
-
-        </div> 
-      </div>
-
-
+        </div>
+      </motion.div>
     </div>
   );
 };
 
-export default Glitchyvideo;
+export default Footer;
