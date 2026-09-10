@@ -43,7 +43,7 @@ const Footer = () => {
         <img
           src="/texture/redpaper.jpg"
           alt=""
-          className="object-cover w-full z-0 absolute opacity-80"
+          className="object-cover h-full w-full z-0 absolute opacity-80"
         />
 
         <div className="w-full flex flex-col mt-12">
@@ -53,9 +53,9 @@ const Footer = () => {
             </h1>
           </div>
 
-          <div className="footer w-full flex justify-center flex-row z-10">
+          <div className="footer w-full flex justify-center flex-row z-10 ">
             <div className="w-[80vw] flex justify-between items-center">
-              <div className="links w-fit text-white/60 text-4xl font-akira font-bold leading-14 cursor-pointer">
+              <div className="links w-fit text-white/60 text-3xl font-akira font-bold leading-10 cursor-pointer">
                 <h1 className="transition-colors duration-300 hover:text-transparent bg-gradient-to-b from-black to-zinc-500 bg-clip-text">
                   INSTAGRAM
                 </h1>
@@ -70,11 +70,19 @@ const Footer = () => {
                 </h1>
               </div>
 
-              <img
-                src="/gifs/monkey.gif"
-                alt=""
-                className="monkey w-60 rounded opacity-80 "
+
+<div className="gif bg-black h-50  w-90 overflow-hidden flex itemdcenter justify-center rounded -mr-10">
+
+              <video
+                autoPlay
+                muted
+                loop
+                playsInline
+                src="/gifs/footergif.mp4"
+                 
+                className="monkey w-90  rounded opacity-80 object-cover"
               />
+</div>
             </div>
           </div>
         </div>
