@@ -1,59 +1,129 @@
-import React from "react";
-
-interface EventRow {
-  date: string;
-  title: string;
-  label: string;
-}
-
-const events: EventRow[] = [
-  { date: "2019 07 19", title: "Vyanjan", label: "Single" },
-  { date: "2019 11 29", title: "Say My Name", label: "Single" },
-  { date: "2020 06 12", title: "Makasam", label: "Diss Track" },
-  { date: "2020 08 14", title: "Lil Bunty", label: "Single" },
-  { date: "2021 03 19", title: "Roll Up (feat. Badshah)", label: "Collaboration" },
-  { date: "2021 09 10", title: "Living Legend", label: "Album Track" },
-  { date: "2022 06 09", title: "Machayenge 4", label: "Diss Track" },
-  { date: "2022 07 08", title: "Forever", label: "Single" },
-  { date: "2022 09 09", title: "No Cap", label: "EP Track" },
-  { date: "2023 03 24", title: "Kaha Tak", label: "Single" },
-  { date: "2023 10 27", title: "Prarthana (feat. Bharg)", label: "Single" },
-  { date: "2024 04 05", title: "Hola Amigo (feat. Seedhe Maut)", label: "Collaboration" },
-  { date: "2024 09 20", title: "Joota Japani", label: "Single" },
-  { date: "2024 12 06", title: "Yours Truly", label: "Album" },
-];
-
 export default function Page5() {
   return (
-    <div className="min-h-screen w-full bg-black flex items-center justify-center px-6 py-16 overflow-hidden relative">
+    <main 
+        className="
+    relative
+    min-h-[170vh]
+    overflow-hidden
+    bg-[#0a0a0a]
+  "
+  style={{
+    backgroundImage: `
+      radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px),
+      radial-gradient(rgba(0,0,0,0.12) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.015) 50%, transparent 50%)
+    `,
+    backgroundSize: "4px 4px, 7px 7px, 3px 100%",
+  }}
+  >
 
-        {/* Thorny image */}
-         <img src="/steel.webp" alt="" className='w-[100vw] bottom-0  opacity- absolute z-0 ml-72' /> 
 
-      <div className="w-full max-w-6xl  z-10 ">
-        <div className="heading text-white/70 py-9 font-krsna ">
-            <h1>SONGS</h1>
-        </div>
-        {events.map((event, i) => (
-          <div
-            key={i}
-            className="group grid grid-cols-[110px_1fr] sm:grid-cols-[130px_1fr] items-baseline gap-x-32 py-4 px-3 -mx-3 border-t border-white/10 last:border-b transition-all duration-300 ease-out hover:bg-white/5 hover:px-5 hover:border-white/30 "
-          >
-            <span className="text-white/40 text-xs sm:text-sm tracking-widest font-mono transition-colors duration-300 group-hover:text-white/70">
-              {event.date}
-            </span>
-            <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-              <span className="italic text-white/70 text-base sm:text-lg font-serif tracking-wide transition-colors duration-300 group-hover:text-white">
-                {event.title}
-              </span>
-              <span className="text-white/90 text-xs sm:text-sm font-semibold tracking-[0.15em] uppercase transition-colors duration-300 group-hover:text-white">
-                {event.label}
-              </span>
-            </div>
-          </div>
-        ))}
-      </div>
+         
+
+      {/* First div */}
+      <div className="
+        absolute
+        top-32 
+        z-10
+        w-[960px]
+        h-[680px] 
+        border border-white/10
+        overflow-hidden
+        p-6
+      "
+       style={{
+    backgroundImage: "url('/concert/img1.png')",
+      backgroundSize: "cover",
+    backgroundPosition: "center",
+    backgroundRepeat: "no-repeat",
      
+     
+    
+  }}
+  > 
+  <span className="z-20 absolute text-white text-6xl font-akira -mt-9 text-white/20">MADE BY AYAAN $AIFI</span>
+
+    <div className="card bg-black w-90 p-5 h-full z-40 absolute">
+
+        <h1 className="text-white text-3xl font-bold leading-none font-akira">
+            <span className="text-zinc-900">$$$$$$$$$$$</span> 
+          <br />
+          KR$NA
+        </h1>
+
+        <div className="mt-5 h-[290px]   overflow-hidden">
+          <img src="/concert/img3.gif" alt="" className="-mt-0" />
+        </div>
+
+        <p className="mt-5 text-[10px] leading-tight text-white/60">
+          Kr$na, also known as KRSNA, is one of the most respected 
+          names in Indian hip-hop, known for his sharp lyricism, intricate 
+          wordplay, and powerful delivery. Emerging from the underground 
+          rap scene, he built a strong identity through technical writing, 
+          hard-hitting bars, and fearless storytelling. His music often 
+          reflects ambition, struggle, competition, and the realities of 
+          his journey as an artist. Tracks such as “Vyanjan,” “Makasam,” 
+          “Fall Off,” and “Hola Amigo” have helped establish his reputation 
+          among rap audiences across India. 
+          <br />
+          <br />
+          With a distinctive voice and an 
+          uncompromising approach to lyricism, KRSNA continues to influence 
+        the evolution of modern Indian hip-hop.
+        </p>
     </div>
+      </div>
+
+
+
+
+      <img src="/icons/microphone.png" alt="" className="ml-[1200px] -rotate-32 opacity-30" />
+      <img src="/icons/disc.png" alt="" className="-ml-[90px] mt-[600px] absolute opacity-20 animate-[spin_8s_linear_infinite]" />
+
+      {/* Second div */}
+      <div className="
+        absolute
+        top-[700px]
+        left-[40%]
+        z-20
+        w-[960px] 
+        border border-white/10
+        p-6
+      "
+        style={{
+    backgroundImage: "url('/concert/img2.webp')",
+      backgroundSize: "cover",
+    backgroundPosition: "center",
+    backgroundRepeat: "no-repeat",
+  }}
+  >
+
+       <div className="card bg-black w-90 p-5 h-full">
+
+        <p className="text-white/50 text-xs">
+          11.02.2023 &nbsp; 47X47
+        </p>
+
+        <h2 className="mt-3 text-white text-3xl font-bold leading-none">
+        LYRICAL ASSASSIN
+  <br />
+  RAP VETERAN
+  <br />
+  RHYME KING
+  <br />
+  DESI GOAT
+        </h2>
+
+        <div className="mt-5 h-[290px]   overflow-hidden">
+          <img src="/concert/img4.webp" alt="" className="-mt-0" />
+        </div>
+
+        </div>
+      </div>
+
+         
+
+
+    </main>
   );
 }

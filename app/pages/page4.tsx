@@ -78,7 +78,7 @@ const Page4: React.FC = () => {
                 <div className="absolute inset-0 bg-black/50 "></div>
 
                 {/* Content */}
-                <div className="relative z-10 flex gap-2   text-[3vw] font-akira tracking-tighter">BE A PART OF THE <h1 className="text-red-600 ml-">LEGACY</h1></div>
+                <div className="relative z-10 flex gap-2   text-[3vw] font-akira tracking-tighter">BE A PART OF THE <h1 className="text-red-600 ml-3  ">LEGACY</h1></div>
               </div>
             </React.Fragment>
           );
