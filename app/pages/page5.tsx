@@ -3,7 +3,7 @@ export default function Page5() {
     <main 
         className="
     relative
-    min-h-[170vh]
+    min-h-[165vh]
     overflow-hidden
     bg-[#0a0a0a]
   "
@@ -77,7 +77,7 @@ export default function Page5() {
 
 
 
-      <img src="/icons/microphone.png" alt="" className="ml-[1200px] -rotate-32 opacity-30" />
+      <img src="/icons/microphone.png" alt="" className="ml-[1200px] -rotate-32 opacity-10" />
       <img src="/icons/disc.png" alt="" className="-ml-[90px] mt-[600px] absolute opacity-20 animate-[spin_8s_linear_infinite]" />
 
       {/* Second div */}
