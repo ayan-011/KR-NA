@@ -37,7 +37,7 @@ const Footer = () => {
       <motion.div
         ref={krsnaRef}
         style={{ y: krsnaY }}
-        className="relative z-20 h-fit min-h-[110vh] w-full overflow-hidden bg-red-700 rounded-t-[60px] items-center flex flex-col -mt-32"
+        className="relative z-20 h-fit lg:min-h-[110vh] min-h-screen lg:rounded-t-[60px] w-full overflow-hidden bg-red-700    items-center flex flex-col -mt-32"
       >
         {/* Background texture */}
         <img
@@ -52,7 +52,7 @@ const Footer = () => {
         <div className="w-full  flex flex-col mt-12 relative z-10">
           {/* KR$NA TITLE */}
           <div className="krsna flex justify-center">
-            <h1 className="text-[20vw] font-akira z-10 font-krsna tracking-[-40px] w-full flex justify-center text-center text-black">
+            <h1 className="text-[20vw] font-akira z-10 font-krsna lg:tracking-[-40px] md:tracking-[-19px] tracking-[-5px]   w-full flex justify-center text-center text-black">
               KR$NA
             </h1>
           </div>
@@ -104,7 +104,7 @@ const Footer = () => {
                     Socials
                   </span>
 
-                  {["Instagram", "YouTube", "Spotify", "X / Twitter"].map(
+                  {["Instagram", "YouTube", "Spotify"].map(
                     (link) => (
                       <a
                         key={link}
@@ -149,38 +149,7 @@ const Footer = () => {
           </div>
 
           {/* Availability + bottom bar */}
-          <div className="w-full flex flex-col md:flex-row justify-between items-start md:items-center gap-6  pt-2 border-t-2 border-black/80 px-6 md:px-16">
-            <div className="flex items-center gap-3">
-              <span className="relative flex h-3 w-3">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-black opacity-75" />
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-black" />
-              </span>
-
-              <span className="text-black font-semibold uppercase tracking-wider text-sm">
-                Open for collabs — 2026 slots filling up
-              </span>
-            </div>
-
-            <div className="flex items-center gap-6 text-black/70 text-sm font-medium">
-              <span>
-                © {new Date().getFullYear()} KR$NA. All rights reserved.
-              </span>
-
-              <a
-                href="#"
-                className="hover:text-white transition-colors"
-              >
-                Privacy
-              </a>
-
-              <a
-                href="#"
-                className="hover:text-white transition-colors"
-              >
-                Credits
-              </a>
-            </div>
-          </div>
+           
         </div>
       </motion.div>
     </div>

@@ -91,7 +91,7 @@ export default function HorizontalScroll() {
 
 
 
-      <img src="/dollarimg1.jpg" alt="" className="relative object-cover w-full  z-0 opacity-50 blur-sm" />
+      <img src="/dollarimg1.jpg" alt="" className="relative object-cover w-full h-screen  z-0 opacity-50 blur-sm" />
 
       <div className="absolute left-0 right-0 top-0 z-10 flex items-end justify-between px-5 pt-28 md:px-12">
         <div>
@@ -100,12 +100,12 @@ export default function HorizontalScroll() {
       </div>
                     
 
-      <div ref={trackRef} className="absolute left-0 top-0 flex h-full items-center gap-6 pl-5 pr-[20vw] pt-40 md:gap-10 md:pl-12  text-white">
+      <div ref={trackRef} className="absolute left-0 top-0 flex h-full  items-center gap-6 pl-5 pr-[20vw] pt-40 md:gap-10 md:pl-12  text-white">
         {panels.map((p) => {
           return (
             <article
               key={p.no}
-              className="relative flex h-[62vh] w-[78vw] shrink-0 flex-col   overflow-hidden   md:h-[64vh] md:w-[32vw] bg-black/40 backdrop-blur-xl shadow-2xl"
+              className="relative flex md:h-[62vh] h-[50vh] w-[78vw] shrink-0 flex-col    overflow-hidden   md:h-[64vh] md:w-[32vw] bg-black/40 backdrop-blur-xl shadow-2xl"
             >
 
 
@@ -118,35 +118,35 @@ export default function HorizontalScroll() {
   {/* Top */}
   <div className="flex justify-between items-start">
     <div>
-      <h1 className="font-bold font-mono text-[1.5vw]">
+      <h1 className="font-bold font-mono md:text-[1.5vw] ">
         {p.name}
       </h1>
-      <p className="text-zinc-200 text-[0.8vw]">
+      <p className="text-zinc-200 md:text-[0.8vw] text-[9px]">
         {p.ytviews}
       </p>
     </div>
 
     <div className="flex gap-2">
       <a href="">
-        <img src={p.spotifyicon} alt="Spotify" className="w-[2vw]" />
+        <img src={p.spotifyicon} alt="Spotify" className="md:w-[2vw] w-[20px]" />
       </a>
       <a href="">
-        <img src={p.yotubeicon} alt="YouTube" className="w-[2vw]" />
+        <img src={p.yotubeicon} alt="YouTube" className="md:w-[2vw] w-[20px]" />
       </a>
     </div>
   </div>
 
   {/* Bottom */}
- <div className="flex items-end gap-1">
-  <h1 className="font-bold text-[2vw] leading-none">
+ <div className="flex items-end gap-1   w-fit">
+  <span className="font-bold md:text-[2vw] leading-none font-akira ">
     {p.no}
-  </h1>
+  </span>
 
-  <span className="text-zinc-400 text-[2vw] leading-none font-extralight">
+  <span className="text-zinc-400 md:text-[2vw] leading-none font-extralight">
     /
   </span>
 
-  <span className="text-zinc-400 text-[0.8vw] leading-none">
+  <span className="text-zinc-400 md:text-[0.8vw] text-[9px]  ">
     {p.year}
   </span>
 </div>
@@ -157,7 +157,7 @@ export default function HorizontalScroll() {
           );
         })}
 
-        <div className="flex h-[60vh] w-[60vw] shrink-0 items-center justify-center rounded-3xl border border-dashed border-mint/40 text-center md:w-[30vw] backdrop-blur-xl">
+        <div className="flex md:h-[62vh] h-[50vh]  md:w-[30vw] w-[70vw] shrink-0 items-center justify-center rounded-3xl border border-dashed border-mint/40 text-center   backdrop-blur-xl">
           <div>
             <p className="font-display text-3xl md:text-5xl">Ready?</p>
             <a href="#pricing" className="mt-4 inline-block rounded-full bg-mint px-6 py-2 text-sm font-semibold uppercase tracking-wider text-primary-foreground">
